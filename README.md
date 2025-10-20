@@ -1,73 +1,81 @@
-# React + TypeScript + Vite
+# Курсы валют MyBuh.kz
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Тестовое задание на позицию Frontend-разработчика MyBuh.kz.
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## React Compiler
-
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
+### Необходимо разработать таблицу курсов валют,  внедрить в нее сортировку по значениям курсов валют. Структура данных представляет собой следующий вид:
+"
+{2025-04-03:{
+    USD:{
+      currency: "USD"
+      date: "2025-04-03"
+      delta: 0.03
+      index: "DOWN"
+      logo: null
+      name: "ДОЛЛАР США"
+      quant: "1"
+      sort: "500"
+      value: "505.6"
     },
-  },
-])
+    EUR:{
+      currency: "EUR"
+      date: "2025-04-03"
+      delta: 0.03
+      index: "DOWN"
+      logo: null
+      name: "ЕВРО"
+      quant: "1"
+      sort: "500"
+      value: "554.05"
+    },
+    RUB:{
+      currency: "RUB"
+      date: "2025-04-03"
+      delta: 0.03
+      index: "DOWN"
+      logo: null
+      name: "РОССИЙСКИЙ РУБЛЬ"
+      quant: "1"
+      sort: "500"
+      value: "5.95"
+    }
+  }
+}
+
+Ссылка на АПИ: https://mybuh.kz/valuta/get_currencies_data.php?currency_month=&date=02.04.2025
+
+Если будут проблемы с доступом к апишке, можно замокать данные в константе.
+
+Примерный вид таблиц можно взять отсюда: https://mybuh.kz/nbrk/
+
+Требования:
+
+• Использование React версии не ниже 19 
+• TypeScript
+• Стилизовать таблицу с помощью Tailwind либо через Styled Components, цвета и шрифты на свое усмотрение, требований к дизайну нет, адаптив тоже не важен
+• Во время загрузки данных использовать либо Loader, либо скелетоны
+• Код должен быть простым и легко читаемым, можно разместить все в одном файле, либо разбить на компоненты и хэлперы в отдельных файлах
+• Разместить код в любом Гит репозитории (GitHub, GitLab) и отправить ссылку
+• Срок на выполнение ТЗ до 13:00 20 октября
+"
+## Структура проекта
+
+```
+src/
+├── components/           
+│   ├── ui/              # UI компоненты: Скелетон и тостер
+│   ├── CurrencyTable.tsx    # Табличка
+│   └── CurrencyDetail.tsx   # Детальный вид валюты модалка
+├── services/            
+│   └── api.ts          # Работа с апишкой майбух
+├── types/               
+│   └── currency.ts     # Типы ts для ендпойнта валют
+├── lib/                
+│   └── utils.ts        # вспомогашки
+├── App.tsx             
+└── index.css           
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+# Запуск проект
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+npm i
+npm run dev
